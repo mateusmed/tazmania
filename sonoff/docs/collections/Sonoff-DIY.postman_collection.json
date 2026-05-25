@@ -1,0 +1,164 @@
+{
+	"info": {
+		"_postman_id": "f4f3ae1c-3acc-47c1-b429-7ff12d107a78",
+		"name": "DIY",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Switch",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"deviceid\": \"{{deviceId}}\",\n    \"data\": {\n        \"switch\": \"on\"\n    }\n}"
+				},
+				"url": {
+					"raw": "http://{{sonoff_ip}}:{{port}}/zeroconf/switch",
+					"protocol": "http",
+					"host": [
+						"{{sonoff_ip}}"
+					],
+					"port": "{{port}}",
+					"path": [
+						"zeroconf",
+						"switch"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Setup wifi",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \n\t\"deviceid\": \"{{device_id}}\", \n\t\"data\": {\n    \t\"ssid\": \"network name\", \n    \t\"password\": \"secret password\"\n    } \n }"
+				},
+				"url": {
+					"raw": "http://{{sonoff_ip}}:{{port}}/zeroconf/wifi",
+					"protocol": "http",
+					"host": [
+						"{{sonoff_ip}}"
+					],
+					"port": "{{port}}",
+					"path": [
+						"zeroconf",
+						"wifi"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Device Info",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \n\t\"deviceid\": \"{{device_id}}\", \n\t\"data\": { } \n }"
+				},
+				"url": {
+					"raw": "http://{{sonoff_ip}}:{{port}}/zeroconf/info",
+					"protocol": "http",
+					"host": [
+						"{{sonoff_ip}}"
+					],
+					"port": "{{port}}",
+					"path": [
+						"zeroconf",
+						"info"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Unlock OTA",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \n\t\"deviceid\": \"{{device_id}}\", \n\t\"data\": { } \n }"
+				},
+				"url": {
+					"raw": "http://{{sonoff_ip}}:{{port}}/zeroconf/ota_unlock",
+					"protocol": "http",
+					"host": [
+						"{{sonoff_ip}}"
+					],
+					"port": "{{port}}",
+					"path": [
+						"zeroconf",
+						"ota_unlock"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Flash OTA",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"deviceid\": \"{{device_id}}\",\n    \"data\": {\n        \"downloadUrl\": \"http://192.168.15.15/sonoff-basic.bin\",\n        \"sha256sum\": \"74ab67860bc6813b1f023355afa994d3935fb989b6400fc0145d507cc06d60ee\"\n    }\n}"
+				},
+				"url": {
+					"raw": "http://{{sonoff_ip}}:{{port}}/zeroconf/ota_flash",
+					"protocol": "http",
+					"host": [
+						"{{sonoff_ip}}"
+					],
+					"port": "{{port}}",
+					"path": [
+						"zeroconf",
+						"ota_flash"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
